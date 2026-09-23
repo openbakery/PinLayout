@@ -31,7 +31,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		toView.addSubview(view)
 
 		// when
-		view.layout.pin(.top, to:toView)
+		view.layout.pin(.top, to: toView)
 
 		// then
 		assertThat(toView.constraints, hasCount(1))
@@ -96,7 +96,7 @@ class LayoutBuilder_Test: BaseTestCase {
 
 		// then
 		assertThat(toView.constraints, hasCount(1))
-		let constraint = constraintAtIndex(0, ofView:toView)
+		let constraint = constraintAtIndex(0, ofView: toView)
 
 		assertThat(constraint.constant, equalTo(0))
 		assertThat(constraint.firstAttribute, equalTo(.bottom))
@@ -117,7 +117,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		assertThat(view.constraints, hasCount(1))
 		assertThat(constraints, hasCount(1))
 
-		let constraint = constraintAtIndex(0, ofView:view)
+		let constraint = constraintAtIndex(0, ofView: view)
 		assertThat(constraint.constant, equalTo(44.0))
 		assertThat(constraint.firstAttribute, equalTo(.height))
 		assertThat(constraint.secondAttribute, equalTo(.notAnAttribute))
@@ -138,7 +138,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		assertThat(view.constraints, hasCount(1))
 		assertThat(constraints, hasCount(1))
 
-		let constraint = constraintAtIndex(0, ofView:view)
+		let constraint = constraintAtIndex(0, ofView: view)
 		assertThat(constraint.constant, equalTo(144.0))
 		assertThat(constraint.firstAttribute, equalTo(.width))
 		assertThat(constraint.secondAttribute, equalTo(.notAnAttribute))
@@ -159,7 +159,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		// then
 		assertThat(view.constraints, hasCount(1))
 
-		let constraint = constraintAtIndex(0, ofView:view)
+		let constraint = constraintAtIndex(0, ofView: view)
 		assertThat(constraint.constant, equalTo(44.0))
 		assertThat(constraint.firstAttribute, equalTo(.height))
 		assertThat(constraint.secondAttribute, equalTo(.notAnAttribute))
@@ -177,7 +177,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		// then
 		assertThat(view.constraints, hasCount(1))
 
-		let constraint = constraintAtIndex(0, ofView:view)
+		let constraint = constraintAtIndex(0, ofView: view)
 		assertThat(constraint.priority, equalTo(.defaultLow))
 	}
 
@@ -191,7 +191,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		assertThat(view.constraints, hasCount(1))
 		assertThat(constraints, hasCount(1))
 
-		let constraint = constraintAtIndex(0, ofView:view)
+		let constraint = constraintAtIndex(0, ofView: view)
 		assertThat(constraint.constant, equalTo(144.0))
 		assertThat(constraint.firstAttribute, equalTo(.width))
 		assertThat(constraint.secondAttribute, equalTo(.notAnAttribute))
@@ -211,7 +211,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		// then
 		assertThat(view.constraints, hasCount(1))
 
-		let constraint = constraintAtIndex(0, ofView:view)
+		let constraint = constraintAtIndex(0, ofView: view)
 		assertThat(constraint.priority, equalTo(.defaultLow))
 	}
 
@@ -224,9 +224,9 @@ class LayoutBuilder_Test: BaseTestCase {
 		// then
 		assertThat(constraint, present())
 		assertThat(constraint?.firstAttribute, equalTo(.centerX))
-		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and:equalTo(view))))
+		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and: equalTo(view))))
 		assertThat(constraint?.secondAttribute, presentAnd(equalTo(.centerX)))
-		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and:equalTo(superview))))
+		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and: equalTo(superview))))
 		assertThat(constraint?.constant, presentAnd(equalTo(0)))
 		assertThat(constraint?.isActive, presentAnd(equalTo(true)))
 		assertThat(view.translatesAutoresizingMaskIntoConstraints, equalTo(false))
@@ -254,7 +254,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		assertThat(constraint, present())
 		assertThat(constraint?.priority, presentAnd(equalTo(.defaultLow)))
 	}
-	
+
 	@Test func view_is_horizontal_center_with_other_view() {
 		let superview = UIView()
 		let other = UIView()
@@ -266,9 +266,9 @@ class LayoutBuilder_Test: BaseTestCase {
 		// then
 		assertThat(constraint, present())
 		assertThat(constraint?.firstAttribute, equalTo(.centerX))
-		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and:equalTo(view))))
+		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and: equalTo(view))))
 		assertThat(constraint?.secondAttribute, presentAnd(equalTo(.centerX)))
-		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and:equalTo(other))))
+		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and: equalTo(other))))
 		assertThat(constraint?.constant, presentAnd(equalTo(0)))
 		assertThat(constraint?.isActive, presentAnd(equalTo(true)))
 		assertThat(view.translatesAutoresizingMaskIntoConstraints, equalTo(false))
@@ -284,9 +284,9 @@ class LayoutBuilder_Test: BaseTestCase {
 		// then
 		assertThat(constraint, present())
 		assertThat(constraint?.firstAttribute, equalTo(.centerY))
-		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and:equalTo(view))))
+		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and: equalTo(view))))
 		assertThat(constraint?.secondAttribute, presentAnd(equalTo(.centerY)))
-		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and:equalTo(superview))))
+		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and: equalTo(superview))))
 		assertThat(constraint?.constant, presentAnd(equalTo(0)))
 		assertThat(constraint?.isActive, presentAnd(equalTo(true)))
 		assertThat(view.translatesAutoresizingMaskIntoConstraints, equalTo(false))
@@ -328,9 +328,9 @@ class LayoutBuilder_Test: BaseTestCase {
 		// then
 		assertThat(constraint, present())
 		assertThat(constraint?.firstAttribute, equalTo(.centerY))
-		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and:equalTo(view))))
+		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and: equalTo(view))))
 		assertThat(constraint?.secondAttribute, presentAnd(equalTo(.centerY)))
-		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and:equalTo(other))))
+		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and: equalTo(other))))
 		assertThat(constraint?.constant, presentAnd(equalTo(0)))
 		assertThat(constraint?.isActive, presentAnd(equalTo(true)))
 		assertThat(view.translatesAutoresizingMaskIntoConstraints, equalTo(false))
@@ -351,8 +351,8 @@ class LayoutBuilder_Test: BaseTestCase {
 		assertThat(constraints.first?.firstAttribute, equalTo(.centerX))
 		assertThat(constraints.last?.firstAttribute, equalTo(.centerY))
 
-		assertThat(constraints.first?.secondItem, presentAnd(instanceOf(UIView.self, and:equalTo(superview))))
-		assertThat(constraints.last?.secondItem, presentAnd(instanceOf(UIView.self, and:equalTo(superview))))
+		assertThat(constraints.first?.secondItem, presentAnd(instanceOf(UIView.self, and: equalTo(superview))))
+		assertThat(constraints.last?.secondItem, presentAnd(instanceOf(UIView.self, and: equalTo(superview))))
 	}
 
 
@@ -423,7 +423,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		toView.addSubview(secondView)
 
 		// when
-		view.layout.equalHeight(with: secondView, priority:UILayoutPriority(rawValue: 100))
+		view.layout.equalHeight(with: secondView, priority: UILayoutPriority(rawValue: 100))
 
 		assertThat(toView.constraints, hasCount(1))
 		if (toView.constraints.count > 0) {
@@ -461,7 +461,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		toView.addSubview(secondView)
 
 		// when
-		view.layout.equalHeight(with: secondView, priority:UILayoutPriority(rawValue: 101))
+		view.layout.equalHeight(with: secondView, priority: UILayoutPriority(rawValue: 101))
 
 		// then
 		assertThat(toView.constraints, hasCount(1))
@@ -488,7 +488,8 @@ class LayoutBuilder_Test: BaseTestCase {
 			assertThat(constraint.secondAttribute, equalTo(.width))
 
 			assertThatFirstItemOf(constraint, equalToView: view)
-			assertThatSecondItemOf(constraint, equalToView: secondView)		}
+			assertThatSecondItemOf(constraint, equalToView: secondView)
+		}
 	}
 
 	func testViewsHaveSameWidthWithPriority() {
@@ -497,7 +498,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		toView.addSubview(secondView)
 
 		// when
-		view.layout.equalWidth(with: secondView, priority:UILayoutPriority(rawValue: 101))
+		view.layout.equalWidth(with: secondView, priority: UILayoutPriority(rawValue: 101))
 
 		// then
 		assertThat(toView.constraints, hasCount(1))
@@ -510,11 +511,11 @@ class LayoutBuilder_Test: BaseTestCase {
 	func testFindConstraint() {
 		toView.addSubview(view)
 
-		pinLayout.setHeight(of:view, to: 44.0)
-		pinLayout.setWidth(of:view, to: 44.0)
+		pinLayout.setHeight(of: view, to: 44.0)
+		pinLayout.setWidth(of: view, to: 44.0)
 
 		// when
-		let constraint = view.layout.findConstraint(attribute:.height)
+		let constraint = view.layout.findConstraint(attribute: .height)
 
 		// then
 		assertThat(constraint, present())
@@ -540,7 +541,7 @@ class LayoutBuilder_Test: BaseTestCase {
 	@Test func remove_height_constraint_should_remove_it() {
 		// given
 		toView.addSubview(view)
-		pinLayout.setHeight(of:view, to: 44.0)
+		pinLayout.setHeight(of: view, to: 44.0)
 		assertThat(view.constraints, hasCount(1))
 
 		// when
@@ -642,7 +643,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		view.layout.align(with: toView, to: .top)
 
 		// then
-		let constraint = constraintAtIndex(0, ofView:superView)
+		let constraint = constraintAtIndex(0, ofView: superView)
 		assertThat(constraint.constant, equalTo(0.0))
 		assertThat(constraint.firstAttribute, equalTo(.top))
 		assertThat(constraint.secondAttribute, equalTo(.top))
@@ -664,7 +665,7 @@ class LayoutBuilder_Test: BaseTestCase {
 		view.layout.align(with: toView, to: .left)
 
 		// then
-		let constraint = constraintAtIndex(0, ofView:superView)
+		let constraint = constraintAtIndex(0, ofView: superView)
 		assertThat(constraint.constant, equalTo(0.0))
 		assertThat(constraint.firstAttribute, equalTo(.left))
 		assertThat(constraint.secondAttribute, equalTo(.left))
@@ -686,7 +687,7 @@ class LayoutBuilder_Test: BaseTestCase {
 
 		// then
 
-		let constraint = constraintAtIndex(0, ofView:superView)
+		let constraint = constraintAtIndex(0, ofView: superView)
 		assertThat(constraint.firstAttribute, equalTo(.trailing))
 		assertThat(constraint.secondAttribute, equalTo(.trailing))
 		assertThatFirstItemOf(constraint, equalToView: view)
@@ -721,9 +722,9 @@ class LayoutBuilder_Test: BaseTestCase {
 		assertThat(constraint?.constant, presentAnd(equalTo(10)))
 		assertThat(constraint?.firstAttribute, equalTo(.top))
 
-		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and:equalTo(view))))
+		assertThat(constraint?.firstItem, presentAnd(instanceOf(UIView.self, and: equalTo(view))))
 		assertThat(constraint?.secondAttribute, presentAnd(equalTo(.bottom)))
-		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and:equalTo(toView))))
+		assertThat(constraint?.secondItem, presentAnd(instanceOf(UIView.self, and: equalTo(toView))))
 	}
 
 
@@ -844,5 +845,41 @@ class LayoutBuilder_Test: BaseTestCase {
 		let constraint = try #require(toView.constraints.first)
 		assertThat(constraint.constant, equalTo(99))
 
+	}
+
+	@Test func can_record() throws {
+
+		let superView = UIView()
+		superView.addSubview(view)
+		let layout = view.layout
+		layout.pin(.top)
+
+		// when
+		layout.startRecording()
+		layout.pin(.bottom)
+
+
+		// then
+		let constraints = layout.finishRecording()
+		assertThat(constraints, hasCount(1))
+	}
+
+	@Test func can_record_using_recorder() throws {
+		let superView = UIView()
+		superView.addSubview(view)
+		let recorder = LayoutConstraintsRecorder()
+		let layout = view.layout
+		layout.pin(.top)
+
+		// when
+		view.layout
+			.pin(.top)
+			.startRecording(recorder: recorder)
+			.pin(.bottom)
+			.stopRecording()
+			.pin(.leading)
+
+		// then
+		assertThat(recorder.constraints, hasCount(1))
 	}
 }

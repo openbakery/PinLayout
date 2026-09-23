@@ -122,7 +122,7 @@ class PinLayout_Base_Test: XCTestCase {
 		return nil;
 	}
 
-	func assertThatFirstItemOf(_ constraint: NSLayoutConstraint, equalToView: UIView, file: StaticString = #filePath, line: UInt = #line) {
+	func assertThatFirstItemOf(_ constraint: NSLayoutConstraint, equalToView: UIView, file: StaticString = #file, line: UInt = #line) {
 		assertThat(constraint.firstItem, present(), file: file, line: line)
 		if let firstItemView = constraint.firstItem as? UIView {
 			assertThat(firstItemView, equalTo(equalToView), file: file, line: line)
@@ -131,7 +131,7 @@ class PinLayout_Base_Test: XCTestCase {
 		}
 	}
 
-	func assertThatSecondItemOf(_ constraint: NSLayoutConstraint, equalToView: UIView, file: StaticString = #filePath, line: UInt = #line) {
+	func assertThatSecondItemOf(_ constraint: NSLayoutConstraint, equalToView: UIView, file: StaticString = #file, line: UInt = #line) {
 		assertThat(constraint.secondItem, present(), file: file, line: line)
 		if let secondItemView = constraint.secondItem as? UIView {
 			assertThat(secondItemView, equalTo(equalToView), file: file, line: line)

@@ -641,20 +641,31 @@ open class Layout: NSObject, NSCoding {
 	 * Starts recording all the constraints that are added to the views.
 	 * Calling this method always starts a new recording, so all previous recorded constraints are lost.
 	 */
-	open func startRecord(recorder: LayoutConstraintsRecorder = LayoutConstraintsRecorder()) {
+	open func startRecording(recorder: LayoutConstraintsRecorder = LayoutConstraintsRecorder()) {
 		self.recorder = recorder
+	}
+
+	@available(*, deprecated, renamed: "startRecording")
+	open func startRecord(recorder: LayoutConstraintsRecorder = LayoutConstraintsRecorder()) {
+		self.startRecording(recorder: recorder)
 	}
 
 	/**
 	 * Finishes the recording.
 	 * @returns the recorded constraints
 	 */
-	open func finishRecord() -> [NSLayoutConstraint] {
+	open func finishRecording() -> [NSLayoutConstraint] {
 		if let recorder = self.recorder {
 			let result = recorder.constraints
 			self.recorder = nil
 			return result
 		}
 		return []
+	}
+	
+	
+	@available(*, deprecated, renamed: "finishRecording")
+	open func finishRecord() -> [NSLayoutConstraint] {
+		return self.finishRecording()
 	}
 }

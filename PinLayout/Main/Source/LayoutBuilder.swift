@@ -64,8 +64,8 @@ public class LayoutBuilder {
 		}
 		return self
 	}
-	
-	
+
+
 	@discardableResult
 	public func pin(
 		_ edges: Layout.Edge..., guide: Layout.Guide, insets: NSDirectionalEdgeInsets = .zero, gap: CGFloat = 0, priority: UILayoutPriority = .required,
@@ -222,5 +222,21 @@ public class LayoutBuilder {
 	public func stack(onTopOf other: UIView, gap: CGFloat = 0) -> LayoutBuilder {
 		layout.stack(view: view, onTopOf: other, gap: gap)
 		return self
+	}
+	
+	@discardableResult
+	public func startRecording(recorder: LayoutConstraintsRecorder = LayoutConstraintsRecorder()) -> LayoutBuilder {
+		layout.startRecording(recorder: recorder)
+		return self
+	}
+	
+	@discardableResult
+	public func stopRecording() -> LayoutBuilder {
+		_ = layout.finishRecording()
+		return self
+	}
+
+	public func finishRecording() -> [NSLayoutConstraint] {
+		return layout.finishRecording()
 	}
 }

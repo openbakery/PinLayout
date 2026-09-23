@@ -456,63 +456,63 @@ class PinLayoutTest: PinLayout_Base_Test {
 	}
 
 	func test_record_constraints_records_pin_constraints() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 
 		toView.addSubview(view)
 		pinLayout.pinToAllEdges(view: view)
-		let constraints = pinLayout.finishRecord()
+		let constraints = pinLayout.finishRecording()
 		assertThat(constraints, hasCount(4))
 	}
 
 	func test_record_constraints_and_finish_resets_recorded_constraints() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		toView.addSubview(view)
 		pinLayout.pinToAllEdges(view: view)
-		let constraints = pinLayout.finishRecord()
+		let constraints = pinLayout.finishRecording()
 		assertThat(constraints, hasCount(4))
-		assertThat(pinLayout.finishRecord(), hasCount(0))
+		assertThat(pinLayout.finishRecording(), hasCount(0))
 	}
 
 
 	func test_record_constraints_and_start_a_second_time_returns_only_the_new() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		toView.addSubview(view)
 		pinLayout.pinToAllEdges(view: view)
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		pinLayout.pinToAllEdges(view: view)
-		assertThat(pinLayout.finishRecord(), hasCount(4))
+		assertThat(pinLayout.finishRecording(), hasCount(4))
 	}
 
 	func test_record_setHeight_constraint() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		toView.addSubview(view)
 		pinLayout.setHeight(of: view, to: 10)
-		assertThat(pinLayout.finishRecord(), hasCount(1))
+		assertThat(pinLayout.finishRecording(), hasCount(1))
 	}
 
 	func test_record_equal_constraint() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		let secondView = UIView()
 		toView.addSubview(view)
 		toView.addSubview(secondView)
 		pinLayout.setEqualHeight(view: view, andView: secondView)
-		assertThat(pinLayout.finishRecord(), hasCount(1))
+		assertThat(pinLayout.finishRecording(), hasCount(1))
 	}
 
 	func test_record_equalWidthAndHeight_constraint() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		toView.addSubview(view)
 		pinLayout.setEqualWidthAndHeight(view: view)
-		assertThat(pinLayout.finishRecord(), hasCount(1))
+		assertThat(pinLayout.finishRecording(), hasCount(1))
 	}
 
 	func test_record_pinWithGuide_constraint() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		let viewController = UIViewController()
 		show(viewController:viewController)
 		viewController.view.addSubview(view)
 		pinLayout.pin(view: view, to: .top)
-		assertThat(pinLayout.finishRecord(), hasCount(1))
+		assertThat(pinLayout.finishRecording(), hasCount(1))
 	}
 
 
@@ -586,12 +586,12 @@ class PinLayoutTest: PinLayout_Base_Test {
 	}
 
 	func test_record_pin_with_safeGuide_constraint() {
-		pinLayout.startRecord()
+		pinLayout.startRecording()
 		let viewController = UIViewController()
 		show(viewController: viewController)
 		viewController.view.addSubview(view)
 		pinLayout.pin(view: view, to: .leadingSafeArea)
-		assertThat(pinLayout.finishRecord(), hasCount(1))
+		assertThat(pinLayout.finishRecording(), hasCount(1))
 	}
 
 
