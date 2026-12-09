@@ -8,18 +8,18 @@
 
 @MainActor
 open class ConstraintsManager<T: Hashable> {
-	
+
 	public init() {
 		self.constraints = [:]
 	}
 
 	private var constraints: [T: [NSLayoutConstraint]]
-	
+
 	open func add(_ identifier: T, closure: () -> [NSLayoutConstraint]) {
 		NSLayoutConstraint.deactivate(constraints.values.flatMap { $0 })
 		self.constraints[identifier] = closure()
 	}
-	
+
 	open func constraints(_ identifier: T) -> [NSLayoutConstraint]? {
 		return self.constraints[identifier]
 	}
