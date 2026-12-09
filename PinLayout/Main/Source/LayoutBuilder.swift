@@ -11,10 +11,10 @@ public class LayoutBuilder {
 	let view: UIView
 	let layout: Layout
 
-	init(view: UIView) {
+	init(view: UIView, recorder: LayoutConstraintsRecorder = LayoutConstraintsRecorder()) {
 		self.view = view
 		self.layout = Layout()
-		self.layout.recorder = LayoutConstraintsRecorder()
+		self.layout.recorder = recorder
 	}
 
 	public var constraints: [NSLayoutConstraint] {
@@ -223,13 +223,13 @@ public class LayoutBuilder {
 		layout.stack(view: view, onTopOf: other, gap: gap)
 		return self
 	}
-	
+
 	@discardableResult
 	public func startRecording(recorder: LayoutConstraintsRecorder = LayoutConstraintsRecorder()) -> LayoutBuilder {
 		layout.startRecording(recorder: recorder)
 		return self
 	}
-	
+
 	@discardableResult
 	public func stopRecording() -> LayoutBuilder {
 		_ = layout.finishRecording()

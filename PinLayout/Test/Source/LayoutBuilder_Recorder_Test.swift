@@ -79,6 +79,16 @@ class LayoutBuilder_Recorder_Test: PinLayout_Base_Test  {
 		assertThat(constraints, hasCount(1))
 	}
 
+	func test_custom_record() {
+		let recorder = LayoutConstraintsRecorder()
+		toView.addSubview(view)
 
+		// when
+		let constraints = view.layout(recorder: recorder).fill().constraints
+
+		// then
+		assertThat(constraints, hasCount(4))
+		assertThat(recorder.constraints, hasCount(4))
+	}
 
 }
