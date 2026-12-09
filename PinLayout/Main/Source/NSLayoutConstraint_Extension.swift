@@ -16,3 +16,18 @@ extension NSLayoutConstraint.Attribute {
 		}
 	}
 }
+
+public extension Array where Element == NSLayoutConstraint {
+
+	@MainActor
+	var isActive: Bool {
+		get {
+			allSatisfy { $0.isActive }
+		}
+		set {
+			self.forEach { $0.isActive = newValue }
+		}
+	}
+	
+}
+
