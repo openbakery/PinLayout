@@ -19,6 +19,13 @@ open class ConstraintsManager<T: Hashable> {
 		NSLayoutConstraint.deactivate(constraints.values.flatMap { $0 })
 		self.constraints[identifier] = closure()
 	}
+	
+	open func add(_ identifier: T, closure: (LayoutConstraintsRecorder) -> Void) {
+		NSLayoutConstraint.deactivate(constraints.values.flatMap { $0 })
+		let recorder = LayoutConstraintsRecorder()
+		closure(recorder)
+		self.constraints[identifier] = recorder.constraints
+	}
 
 	open func constraints(_ identifier: T) -> [NSLayoutConstraint]? {
 		return self.constraints[identifier]

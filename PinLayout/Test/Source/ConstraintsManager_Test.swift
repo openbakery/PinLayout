@@ -142,4 +142,18 @@ class ConstraintsManager_Test {
 		assertThat(manager.constraints(.bar)?.isActive, presentAnd(equalTo(true)))
 		assertThat(manager.constraints(.baz)?.isActive, presentAnd(equalTo(false)))
 	}
+	
+	@Test func `add with recorder`() async throws {
+		// given
+		let manager = ConstraintsManager<Constraints>()
+		
+		// when
+		manager.add(.foo) { recorder in
+			childView.layout(recorder: recorder).fill()
+		}
+		
+		// then
+		assertThat(manager.constraints(.foo), presentAnd(hasCount(4)))
+	}
+		
 }
