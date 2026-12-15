@@ -94,7 +94,7 @@ open class Layout: NSObject, NSCoding {
 			}
 		}
 
-		var invert: Edge {
+		public var invert: Edge {
 			return switch self {
 				case .top: .bottom
 				case .bottom: .top
