@@ -59,7 +59,7 @@ open class Layout: NSObject, NSCoding {
 	@available(iOS, deprecated, message: "Renamed to Edge")
 	public typealias PinLayoutHelperEdge = Edge
 
-	@objc(OBPinLayoutEdge) public enum Edge: Int {
+	@objc(OBPinLayoutEdge) public enum Edge: Int, Equatable {
 		case left = 1
 		case right
 		case top
@@ -74,6 +74,44 @@ open class Layout: NSObject, NSCoding {
 		case bottomSafeArea
 		case leadingReadable
 		case trailingReadable
+		
+		var attribute: NSLayoutConstraint.Attribute {
+			return switch self {
+			case .top: .top
+			case .bottom: .bottom
+			case .right: .right
+			case .left: .left
+			case .leading: .leading
+			case .trailing: .trailing
+			case .firstBaseline: .firstBaseline
+			case .lastBaseline: .lastBaseline
+			case .leadingSafeArea: .leading
+			case .trailingSafeArea: .trailing
+			case .topSafeArea: .top
+			case .bottomSafeArea: .bottom
+			case .leadingReadable: .leading
+			case .trailingReadable: .trailing
+			}
+		}
+
+		var invert: Edge {
+			return switch self {
+				case .top: .bottom
+				case .bottom: .top
+				case .right: .left
+				case .left: .right
+				case .leading: .trailing
+				case .trailing: .leading
+				case .firstBaseline: .lastBaseline
+				case .lastBaseline: .firstBaseline
+				case .leadingSafeArea: .trailingSafeArea
+				case .trailingSafeArea: .leadingSafeArea
+				case .topSafeArea: .bottomSafeArea
+				case .bottomSafeArea: .topSafeArea
+				case .leadingReadable: .trailingReadable
+				case .trailingReadable: .leadingReadable
+			}
+		}
 	}
 
 	public enum Guide {
@@ -266,10 +304,10 @@ open class Layout: NSObject, NSCoding {
 			var firstView = view
 			var secondView = ofView
 
-			var attribute = toLayoutAttribute(edge)
+			var attribute = edge.attribute
 			var toAttribute = attribute
 			if (commonSuperView != ofView) {
-				toAttribute = inverseAttribute(attribute);
+				toAttribute = attribute.invert
 			}
 
 			if (attribute == .firstBaseline) {
@@ -322,8 +360,8 @@ open class Layout: NSObject, NSCoding {
 
 
 			view.translatesAutoresizingMaskIntoConstraints = false
-			let attribute = toLayoutAttribute(edge)
-			let toAttribute = self.inverseAttribute(attribute)
+			let attribute = edge.attribute
+			let toAttribute = attribute.invert
 			let constraint = NSLayoutConstraint(
 				item: view, attribute: attribute, relatedBy: .equal, toItem: guide, attribute: toAttribute, multiplier: 1.0, constant: CGFloat(gap))
 			commonSuperView.addConstraint(constraint)
@@ -360,45 +398,7 @@ open class Layout: NSObject, NSCoding {
 	}
 
 
-	func toLayoutAttribute(_ attribute: Edge) -> NSLayoutConstraint.Attribute {
-		switch attribute {
-			case .left:
-				return NSLayoutConstraint.Attribute.left
-			case .right:
-				return NSLayoutConstraint.Attribute.right
-			case .top, .topSafeArea:
-				return NSLayoutConstraint.Attribute.top
-			case .bottom, .bottomSafeArea:
-				return NSLayoutConstraint.Attribute.bottom
-			case .leading, .leadingSafeArea, .leadingReadable:
-				return NSLayoutConstraint.Attribute.leading
-			case .trailing, .trailingSafeArea, .trailingReadable:
-				return NSLayoutConstraint.Attribute.trailing
-			case .firstBaseline:
-				return NSLayoutConstraint.Attribute.firstBaseline
-			case .lastBaseline:
-				return NSLayoutConstraint.Attribute.lastBaseline
-		}
-	}
 
-	open func inverseAttribute(_ attribute: NSLayoutConstraint.Attribute) -> NSLayoutConstraint.Attribute {
-		switch attribute {
-			case .top:
-				return .bottom
-			case .bottom:
-				return .top
-			case .right:
-				return .left
-			case .left:
-				return .right
-			case .leading:
-				return .trailing
-			case .trailing:
-				return .leading
-			default:
-				return attribute
-		}
-	}
 
 	func toConstantAttribute(_ attribute: Constant) -> NSLayoutConstraint.Attribute {
 		switch attribute {
@@ -592,7 +592,7 @@ open class Layout: NSObject, NSCoding {
 	@objc(alignView:withView:toEdge:gap:)
 	@discardableResult open func align(view first: UIView, with second: UIView, to edge: Edge, gap: CGFloat) -> NSLayoutConstraint? {
 		if let superView = self.findSuperViewFor(first, second) {
-			let attribute = toLayoutAttribute(edge)
+			let attribute = edge.attribute
 			let constraint = NSLayoutConstraint(
 				item: first, attribute: attribute, relatedBy: .equal, toItem: second, attribute: attribute, multiplier: 1.0, constant: gap)
 			superView.addConstraint(constraint)
@@ -604,8 +604,8 @@ open class Layout: NSObject, NSCoding {
 
 	@discardableResult open func stack(view first: UIView, onTopOf second: UIView, gap: CGFloat = 0) -> NSLayoutConstraint? {
 		if let superView = self.findSuperViewFor(first, second) {
-			let firstAttribute = toLayoutAttribute(.bottom)
-			let secondAttribute = toLayoutAttribute(.top)
+			let firstAttribute = Edge.bottom.attribute
+			let secondAttribute = Edge.top.attribute
 			let constraint = NSLayoutConstraint(
 				item: first, attribute: firstAttribute, relatedBy: .equal, toItem: second, attribute: secondAttribute, multiplier: 1.0, constant: -gap)
 			superView.addConstraint(constraint)
@@ -662,8 +662,8 @@ open class Layout: NSObject, NSCoding {
 		}
 		return []
 	}
-	
-	
+
+
 	@available(*, deprecated, renamed: "finishRecording")
 	open func finishRecord() -> [NSLayoutConstraint] {
 		return self.finishRecording()

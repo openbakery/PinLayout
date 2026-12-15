@@ -15,6 +15,22 @@ extension NSLayoutConstraint.Attribute {
 			return value
 		}
 	}
+	
+	
+	var invert: NSLayoutConstraint.Attribute {
+			return switch self {
+				case .top: .bottom
+				case .bottom: .top
+				case .right: .left
+				case .left: .right
+				case .leading: .trailing
+				case .trailing: .leading
+				case .firstBaseline: .lastBaseline
+				case .lastBaseline: .firstBaseline
+			default: self
+		}
+	
+	}
 }
 
 public extension Array where Element == NSLayoutConstraint {

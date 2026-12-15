@@ -8,7 +8,7 @@ import Hamcrest
 @testable import PinLayout
 
 
-class PinLayoutTest: PinLayout_Base_Test {
+class Layout_Test: PinLayout_Base_Test {
 
 
 	func testPinEdgeTopWithToView() {

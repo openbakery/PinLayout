@@ -82,7 +82,7 @@ class PinLayout_Base_Test: XCTestCase {
 		if let contraintUnwrapped = constraint {
 			assertThat(contraintUnwrapped.constant, equalTo(0))
 			assertThat(contraintUnwrapped.firstAttribute, equalTo(attribute))
-			assertThat(contraintUnwrapped.secondAttribute, equalTo(pinLayout.inverseAttribute(attribute)))
+			assertThat(contraintUnwrapped.secondAttribute, equalTo(attribute.invert))
 			assertThat(contraintUnwrapped.firstItem, present())
 			assertThat(contraintUnwrapped.secondItem, present())
 			if let firstItemUnwrapped = contraintUnwrapped.firstItem as? UIView {
@@ -111,7 +111,7 @@ class PinLayout_Base_Test: XCTestCase {
 
 
 	func constraintWithInverseOnView(_ view: UIView, withAttribute attribute: NSLayoutConstraint.Attribute) -> NSLayoutConstraint? {
-		let secondAttribute = pinLayout.inverseAttribute(attribute)
+		let secondAttribute = attribute.invert
 
 		for constraint in view.constraints {
 			if (constraint.firstAttribute == attribute &&
