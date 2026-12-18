@@ -6,6 +6,8 @@
 //  Copyright © 2026 org.openbakery. All rights reserved.
 //
 
+import UIKit
+
 @MainActor
 open class ConstraintsManager<T: Hashable> {
 
@@ -19,7 +21,7 @@ open class ConstraintsManager<T: Hashable> {
 		NSLayoutConstraint.deactivate(constraints.values.flatMap { $0 })
 		self.constraints[identifier] = closure()
 	}
-	
+
 	open func add(_ identifier: T, closure: (LayoutConstraintsRecorder) -> Void) {
 		NSLayoutConstraint.deactivate(constraints.values.flatMap { $0 })
 		let recorder = LayoutConstraintsRecorder()
